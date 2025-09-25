@@ -1,103 +1,85 @@
-import Image from "next/image";
+"use client";
+
+import  { useRouter } from "next/navigation";
+
+
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  const router = useRouter();
+
+  return (
+    <main className="relative min-h-screen overflow-hidden bg-[#1d0f05] text-gray-200">
+      {/* Glow gradients */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10"
+      >
+        <div className="absolute -top-24 left-1/2 h-[42rem] w-[42rem] -translate-x-1/2 rounded-full bg-gradient-to-br from-indigo-600/25 via-fuchsia-500/20 to-amber-400/20 blur-3xl" />
+        <div className="absolute -bottom-20 -left-20 h-72 w-72 rounded-full bg-gradient-to-tr from-emerald-400/20 to-cyan-400/20 blur-2xl" />
+        <div className="absolute -bottom-24 -right-24 h-64 w-64 rounded-full bg-gradient-to-tr from-pink-500/20 to-purple-500/20 blur-2xl" />
+      </div>
+
+      {/* Grid overlay */}
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:40px_40px]"
+      />
+
+      {/* Center content */}
+      <section className="relative mx-auto flex min-h-screen max-w-6xl items-center justify-center px-6">
+        {/* Glass card */}
+        <div className="w-full max-w-3xl rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-md md:p-12">
+          {/* Badge */}
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/30 px-3 py-1 text-[11px] uppercase tracking-wider text-gray-300">
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            AI Market Copilot
+          </div>
+
+          {/* Title */}
+          {/* Replace with <motion.h1>…</motion.h1> if using Framer Motion */}
+          <h1 className="text-center text-4xl font-semibold leading-tight md:text-6xl lg:text-7xl">
+            <span className="bg-gradient-to-br from-indigo-300 via-fuchsia-300 to-amber-200 bg-clip-text text-transparent drop-shadow-[0_6px_24px_rgba(99,102,241,0.15)]">
+              Welcome to Draconic.ai
+            </span>
+          </h1>
+
+          {/* Subtitle */}
+          <p className="mx-auto mt-4 max-w-2xl text-center text-base text-gray-300 md:text-lg">
+            Ask about support &amp; resistance, test areas, swing velocity/acceleration,
+            and get an annotated chart—instantly.
+          </p>
+
+          {/* CTA Buttons */}
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <button
+              onClick={() => router.push("/trading-chat")}
+              className="group relative inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-gradient-to-br from-indigo-600/80 to-fuchsia-600/80 px-5 py-3 text-base font-medium text-white shadow-[0_8px_24px_rgba(99,102,241,0.35)] transition-all hover:shadow-[0_12px_36px_rgba(236,72,153,0.35)] focus:outline-none focus:ring-2 focus:ring-fuchsia-400/60"
+              aria-label="Open trading chat"
+            >
+              Ask Me about Trade
+              <span className="translate-x-0 transition-transform group-hover:translate-x-0.5">
+                →
+              </span>
+            </button>
+
+            
+          </div>
+
+          {/* Feature chips */}
+          <ul className="mt-8 flex flex-wrap items-center justify-center gap-2 text-xs text-gray-300">
+            {["S/R Zones", "Test Area", "Swings A–E", "Velocity", "Acceleration", "Magnitude"].map((t) => (
+              <li
+                key={t}
+                className="rounded-full border border-white/10 bg-black/30 px-3 py-1"
+              >
+                {t}
+              </li>
+            ))}
+          </ul>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </section>
+    </main>
   );
 }
